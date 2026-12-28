@@ -47,7 +47,7 @@ jobs:
       version_file: lib/eikomatrix/qr/version.rb
       source_command: bundle exec rake gem:native:any
       smoke_script: scripts/gem_smoke.rb
-      bundle_glob: lib/eikomatrix/qr/{minor}/qr_ruby.so
+      bundle_glob: lib/eikomatrix/qr/{minor}/qr_ruby.*
       build_action: claricle/.github/.github/actions/rb-sys-cross-gem@73ddf9c7dfca3db825cafecd6ecccb0a0a7aa90c
       # the source gem compiles the Rust extension at install — the
       # verify container carries no Rust toolchain

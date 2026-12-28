@@ -52,9 +52,18 @@ module Eikomatrix
         platforms.map { |p| "#{p}:#{minors_for(p).join("_")}" }.join(" ")
       end
 
-      # No glibc floor measured for these gems yet: nil = no floor gate.
-      def self.glibc_floor_for(_platform)
-        nil
+      # The max GLIBC_2.X symbol version the gnu platform gems bind (the
+      # rb-sys-dock image is Ubuntu 22.04, glibc 2.35): the assemble floor
+      # gate and the verify-gems container family both consume this.
+      # musl/darwin/mingw carry no glibc version strings: nil.
+      GLIBC_FLOORS = {
+        "x86_64-linux-gnu" => 34,
+        "aarch64-linux-gnu" => 34,
+        "arm-linux-gnu" => 34
+      }.freeze
+
+      def self.glibc_floor_for(platform)
+        GLIBC_FLOORS[platform]
       end
     end
   end

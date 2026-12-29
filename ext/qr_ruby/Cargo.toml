@@ -12,7 +12,7 @@ description = "Ruby bindings for eikomatrix-qr (QR Code model and encoder)"
 crate-type = ["cdylib"]
 
 [dependencies]
-magnus = "0.9"
+magnus = "0.9.5"
 # 0.1.1 is the first release carrying the eikomatrix super-model projection
 # (`QrMatrix::from_matrix`).
 eikomatrix = "0.1.0"
